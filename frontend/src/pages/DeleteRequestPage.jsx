@@ -34,15 +34,15 @@ export default function DeleteRequestPage() {
         description="Check the details below before removing this request." />
       <AlertMessage>{error || actionError}</AlertMessage>
       {deleted && <AlertMessage type="success">Request #{id} was deleted successfully.</AlertMessage>}
-      {loading && <LoadingState message="Loading request details?" />}
+      {loading && <LoadingState message="Loading request details…" />}
       {request && <RequestDetails request={request} />}
       {request && !deleted && (
-        <div className="alert alert-warning mt-4">This permanently deletes the request. You won?t be able to restore it.</div>
+        <div className="alert alert-warning mt-4">This permanently deletes the request. You won’t be able to restore it.</div>
       )}
       <div className="form-actions">
         {request && !deleted && (
           <button type="button" className="btn btn-danger" disabled={busy} onClick={handleDelete}>
-            {busy ? 'Deleting?' : 'Delete Request'}
+            {busy ? 'Deleting…' : 'Delete Request'}
           </button>
         )}
         {!busy && <BackToRequests />}

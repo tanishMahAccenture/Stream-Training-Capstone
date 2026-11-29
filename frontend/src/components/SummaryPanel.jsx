@@ -44,7 +44,7 @@ export default function SummaryPanel({ version }) {
         <div>
           <span className="eyebrow">A LITTLE MORE CLARITY</span>
           <h2>See the bigger picture.</h2>
-          <p>Turn an employee?s requests into a useful summary and practical next steps.</p>
+          <p>Turn an employee’s requests into a useful summary and practical next steps.</p>
         </div>
       </div>
       <form className="summary-form" onSubmit={handleGenerate} noValidate>
@@ -54,13 +54,13 @@ export default function SummaryPanel({ version }) {
             onChange={(event) => { setUserName(event.target.value); setResult(null) }}
             maxLength={20} required disabled={busy} />
         </div>
-        <SubmitButton busy={busy} busyText="Generating summary?">Generate AI Agent Summary</SubmitButton>
+        <SubmitButton busy={busy} busyText="Generating summary…">Generate AI Agent Summary</SubmitButton>
       </form>
       <AlertMessage>{error}</AlertMessage>
       {busy && <p className="text-secondary small" role="status">This may take up to a minute. You can keep this page open while we prepare it.</p>}
       {summary && (
         <div className="summary-result">
-          <h3>Request summary <span>? {summary.userName}</span></h3>
+          <h3>Request summary <span>· {summary.userName}</span></h3>
           <div className="table-responsive">
             <table className="table summary-table mb-0" aria-label={`AI Agent request summary for ${summary.userName}`}>
               <tbody>

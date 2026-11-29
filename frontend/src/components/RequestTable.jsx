@@ -43,7 +43,7 @@ export default function RequestTable({ requests, isAdmin = false, closingId, onC
                   {isAdmin && request.reqStatus === 1 && (
                     <button type="button" className="table-action" disabled={closingId != null}
                       onClick={() => onClose(request.requestId)}>
-                      {closingId === request.requestId ? 'Closing?' : 'Close Request'}
+                      {closingId === request.requestId ? 'Closing…' : 'Close Request'}
                     </button>
                   )}
                   {!isAdmin && (

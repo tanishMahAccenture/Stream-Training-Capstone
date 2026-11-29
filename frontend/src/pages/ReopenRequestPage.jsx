@@ -38,11 +38,11 @@ export default function ReopenRequestPage() {
 
   return (
     <>
-      <PageHeader eyebrow="LET?S TAKE ANOTHER LOOK" title="Re-Open Request"
+      <PageHeader eyebrow="LET’S TAKE ANOTHER LOOK" title="Re-Open Request"
         description="Still experiencing the issue? Let your IT team know what needs another look." />
       <AlertMessage>{error || actionError}</AlertMessage>
       {success && <AlertMessage type="success">Request #{id} was reopened successfully.</AlertMessage>}
-      {loading && <LoadingState message="Loading request details?" />}
+      {loading && <LoadingState message="Loading request details…" />}
       {request && <RequestDetails request={request} />}
       {request && !success && request.reqStatus === 2 && (
         <section className="panel form-panel mt-4">
@@ -57,7 +57,7 @@ export default function ReopenRequestPage() {
               aria-invalid={Boolean(fieldError)} aria-describedby={fieldError ? 'reopen-error' : undefined} />
             {fieldError && <div id="reopen-error" className="invalid-feedback">{fieldError}</div>}
             <div className="form-actions">
-              <SubmitButton busy={busy} busyText="Reopening?">ReOpen Request</SubmitButton>
+              <SubmitButton busy={busy} busyText="Reopening…">ReOpen Request</SubmitButton>
               {!busy && <BackToRequests />}
             </div>
           </form>
