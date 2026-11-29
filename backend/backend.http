@@ -1,6 +1,88 @@
-@backend_HostAddress = http://localhost:5208
+@host = https://localhost:7224
+@api = {{host}}/api/ITSRPAPI
+# These demo accounts are created automatically when running in Development.
+@employeePassword = EmployeePass123!
+@adminPassword = AdminPass123!
+# After each login, paste accessToken below. Do not commit real tokens.
+@employeeToken = paste-employee-access-token-here
+@adminToken = paste-admin-access-token-here
+# Replace with the ID returned by CreateNewSerRequest.
+@requestId = 1
 
-GET {{backend_HostAddress}}/weatherforecast/
-Accept: application/json
+### Employee login: 200, accessToken and user details
+POST {{api}}/Authenticate
+Content-Type: application/json
 
-###
+{
+  "userName": "employee1",
+  "password": "{{employeePassword}}"
+}
+
+### Raise a request: 201 and a Location header
+POST {{api}}/CreateNewSerRequest
+Authorization: Bearer {{employeeToken}}
+Content-Type: application/json
+
+{
+  "description": "Network access",
+  "details": "Cannot connect to the office network.",
+  "justification": "Need access to complete work."
+}
+
+### View own requests: 200, possibly an empty array
+GET {{api}}/GetRequestByuserName?userName=employee1
+Authorization: Bearer {{employeeToken}}
+
+### View request details: 200 for an owned request
+GET {{api}}/GetRequestById?reqId={{requestId}}
+Authorization: Bearer {{employeeToken}}
+
+### View own account: 200, no password information
+GET {{api}}/GetUser?userName=employee1
+Authorization: Bearer {{employeeToken}}
+
+### Admin login: copy its accessToken into adminToken above
+POST {{api}}/Authenticate
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "{{adminPassword}}"
+}
+
+### View all requests as Admin: 200, or 404 if empty
+GET {{api}}/GetAllRequest
+Authorization: Bearer {{adminToken}}
+
+### Search by employee as Admin: 200
+GET {{api}}/GetRequestByuserName?userName=employee1
+Authorization: Bearer {{adminToken}}
+
+### Close an open request as Admin: 200
+POST {{api}}/CloseRequest?id={{requestId}}
+Authorization: Bearer {{adminToken}}
+
+### Reopen the closed request as its employee owner: 200
+POST {{api}}/reopen
+Authorization: Bearer {{employeeToken}}
+Content-Type: application/json
+
+{
+  "requestId": {{requestId}},
+  "justification": "Still unable to connect."
+}
+
+### Admin summary: 200 when configured, 503 if Azure is not configured and requests exist
+GET {{api}}/GetSummary?userName=employee1
+Authorization: Bearer {{adminToken}}
+
+### Employee deletes their request: 200
+DELETE {{api}}/Delete?id={{requestId}}
+Authorization: Bearer {{employeeToken}}
+
+### Unauthorized example: 401
+GET {{api}}/GetAllRequest
+
+### Employee trying an admin operation: 403
+GET {{api}}/GetAllRequest
+Authorization: Bearer {{employeeToken}}

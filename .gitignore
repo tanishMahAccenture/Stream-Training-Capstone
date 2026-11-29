@@ -76,3 +76,14 @@ Desktop.ini
 *.bak
 *.swp
 *~
+
+# Local Python tooling
+.venv/
+__pycache__/
+*.pyc
+
+# Local SQLite databases (schema migrations are committed instead)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
