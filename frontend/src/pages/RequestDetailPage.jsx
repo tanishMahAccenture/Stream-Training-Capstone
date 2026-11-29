@@ -15,7 +15,7 @@ export default function RequestDetailPage() {
       <PageHeader eyebrow="THE FULL PICTURE" title="Request Details"
         description="Everything you need to know about this service request." />
       <AlertMessage>{error}</AlertMessage>
-      {loading && <LoadingState message="Loading request details?" />}
+      {loading && <LoadingState message="Loading request details…" />}
       {request && <RequestDetails request={request} />}
       <div className="form-actions">
         <BackToRequests />

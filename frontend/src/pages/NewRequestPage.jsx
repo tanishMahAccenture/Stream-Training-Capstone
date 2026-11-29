@@ -50,8 +50,8 @@ export default function NewRequestPage() {
   }
 
   const header = (
-    <PageHeader eyebrow="LET?S GET IT SORTED" title="Raise New Request"
-      description="Tell us what?s getting in your way. We?ll help you take the next step." />
+    <PageHeader eyebrow="LET’S GET IT SORTED" title="Raise New Request"
+      description="Tell us what’s getting in your way. We’ll help you take the next step." />
   )
 
   if (created) {
@@ -60,7 +60,7 @@ export default function NewRequestPage() {
         {header}
         <section className="panel success-panel" role="status">
           <span className="success-icon"><Icon name="check" size={32} /></span>
-          <p className="eyebrow">YOU?RE ALL SET</p>
+          <p className="eyebrow">YOU’RE ALL SET</p>
           <h2>Request #{created.requestId} is on its way.</h2>
           <p>Your IT team can now review <strong>{created.description}</strong>.</p>
           <div className="form-actions justify-content-center">
@@ -101,7 +101,7 @@ export default function NewRequestPage() {
           <p>Keep it simple. Tell us what happened and how it affects your work.</p>
           <div className="aside-divider" />
           <h4>What happens next?</h4>
-          <p>Your request starts as New. The IT team will review it and close it once it?s resolved.</p>
+          <p>Your request starts as New. The IT team will review it and close it once it’s resolved.</p>
           <p>If the issue persists, you can re-open the request with a new justification.</p>
         </aside>
       </div>
