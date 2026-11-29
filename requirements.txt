@@ -1,0 +1,2 @@
+# Optional tooling for reading the capstone PDFs; the API itself runs on .NET.
+pypdf==7.2.0
